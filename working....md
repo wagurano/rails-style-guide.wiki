@@ -733,20 +733,18 @@
 ## 메일러
 
 * <a name="mailer-name"></a>
-  `SomethingMailer`처럼 메일러 이름을 사용하라. 메일러라고 뒤에 붙이지
-  않으면 
-  Name the mailers `SomethingMailer`. Without the Mailer suffix it isn't
-  immediately apparent what's a mailer and which views are related to the
-  mailer.
+  `SomethingMailer`처럼 메일러 이름을 사용하라. Mailer 라고 뒤에 붙이지
+  않으면 메일러의 한 종류인지 분명하지 않고 메일러에 해당하는 뷰도 
+  분명하지 않다.
 <sup>[[link](#mailer-name)]</sup>
 
 * <a name="html-plain-email"></a>
-  Provide both HTML and plain-text view templates.
+  HTML 과 텍스트만 있는 뷰 템플릿 둘다 준비하라.
 <sup>[[link](#html-plain-email)]</sup>
 
 * <a name="enable-delivery-errors"></a>
-  Enable errors raised on failed mail delivery in your development environment.
-  The errors are disabled by default.
+  개발 모드에서는 메일을 전송할 때 실패하면 에러가 발생하도록 옵션을 켜라.
+  보통 에러 옵션은 꺼져 있다.
 <sup>[[link](#enable-delivery-errors)]</sup>
 
   ```Ruby
@@ -756,9 +754,9 @@
   ```
 
 * <a name="local-smtp"></a>
-  Use a local SMTP server like
-  [Mailcatcher](https://github.com/sj26/mailcatcher) in the development
-  environment.
+  개발 모드에서는 [Mailcatcher](https://github.com/sj26/mailcatcher)처럼 
+  개발 PC를 SMTP 서버로 
+  사용하라.
 <sup>[[link](#local-smtp)]</sup>
 
   ```Ruby
@@ -772,7 +770,7 @@
   ```
 
 * <a name="default-hostname"></a>
-  Provide default settings for the host name.
+  기본 설정으로 호스트 네임을 준비하라.
 <sup>[[link](#default-hostname)]</sup>
 
   ```Ruby
@@ -787,23 +785,23 @@
   ```
 
 * <a name="url-not-path-in-email"></a>
-  If you need to use a link to your site in an email, always use the `_url`, not
-  `_path` methods. The `_url` methods include the host name and the `_path`
-  methods don't.
+  이메일에 사이트 주소를 넣으려면, `_url` 메소드는 쓰고, 
+  `_path`메소드는 쓰지 않는다. `_url` 메소도는 호스트 네임이 들어가지만 
+  `_path` 메소드는 들어가지 않는다.
 <sup>[[link](#url-not-path-in-email)]</sup>
 
   ```Ruby
   # 나쁜 예
-  You can always find more info about this course
+  다음 링크는 본 교유과정(course)에 관한 정보를 제공합니다.
   = link_to 'here', course_path(@course)
 
   # 좋은 예
-  You can always find more info about this course
+  다음 링크는 본 교유과정(course)에 관한 정보를 제공합니다.
   = link_to 'here', course_url(@course)
   ```
 
 * <a name="email-addresses"></a>
-  Format the from and to addresses properly. Use the following format:
+  보내는 사람과 받는 사람의 이메일 주소를 올바른 형식으로 맞춰라. 다음과 같은 형식을 사용하라:
 <sup>[[link](#email-addresses)]</sup>
 
   ```Ruby
@@ -812,8 +810,7 @@
   ```
 
 * <a name="delivery-method-test"></a>
-  Make sure that the e-mail delivery method for your test environment is set to
-  `test`:
+  테스트 모드에서 이메일을 발송하는 메소드는 `test`로 설정하라:
 <sup>[[link](#delivery-method-test)]</sup>
 
   ```Ruby
@@ -823,7 +820,7 @@
   ```
 
 * <a name="delivery-method-smtp"></a>
-  The delivery method for development and production should be `smtp`:
+  개발과 배포 모드에서는 이메일 발송 메소드는 `smtp`로 설정한다:
 <sup>[[link](#delivery-method-smtp)]</sup>
 
   ```Ruby
@@ -833,19 +830,19 @@
   ```
 
 * <a name="inline-email-styles"></a>
-  When sending html emails all styles should be inline, as some mail clients
-  have problems with external styles. This however makes them harder to maintain
-  and leads to code duplication. There are two similar gems that transform the
-  styles and put them in the corresponding html tags:
-  [premailer-rails](https://github.com/fphilipe/premailer-rails) and
+  html 이메일을 보낼 때 모든 스타일 시트를 이메일 문서에 넣어야 하는데, 일부 메일 클라이언트가 
+  메일에 스타일 시트를 포함하지 있지 않으면 에러가 발생하기 때문이다. 문제가 발생하기에 html 이메일을 관리하기 
+  어려워지고 중복되는 코드가 늘어난다. 다음 젬 두 개는 비슷하게도 스타일 시트를 수정하여 
+  html 태그에 맞게 넣어준다: 
+  [premailer-rails](https://github.com/fphilipe/premailer-rails) 과
   [roadie](https://github.com/Mange/roadie).
 <sup>[[link](#inline-email-styles)]</sup>
 
 * <a name="background-email"></a>
-  Sending emails while generating page response should be avoided. It causes
-  delays in loading of the page and request can timeout if multiple email are
-  sent. To overcome this emails can be sent in background process with the help
-  of [sidekiq](https://github.com/mperham/sidekiq) gem.
+  이메일을 보내는 동안 페이지를 렌더링하지 않도록 한다. 이메일을 여러 통 
+  발송할 때 페이지를 불러오는데 시간이 걸려서 타임아웃이 걸릴 수 있다. 
+  타임아웃에 걸리지 않으려면 [sidekiq](https://github.com/mperham/sidekiq) 젬을 써서 
+  백그라운드로 이메일을 발송하여 처리할 수 있다.
 <sup>[[link](#background-email)]</sup>
 
 ## 번들러
