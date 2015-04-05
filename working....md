@@ -417,7 +417,10 @@
   ```
 
 * <a name="named-scope-class"></a>
-
+  람다와 파라미터로 정의하는 스코프가 점점 복잡해지면, 
+  클래스 메소드를 쓰는 방법보다 스코프를 지정하는 목적이 같도록 제공하고 
+  `ActiveRecord::Relation` 객체를 반환하는 편이 더 나아 보인다. 
+  의견이 갈리지만 스코프를 다음과 같이 간략하게 정의할 수 있다.
   When a named scope defined with a lambda and parameters becomes too
   complicated, it is preferable to make a class method instead which serves the
   same purpose of the named scope and returns an `ActiveRecord::Relation`
@@ -433,21 +436,21 @@
   ```
 
 * <a name="beware-update-attribute"></a>
-  Beware of the behavior of the
-  [`update_attribute`](http://api.rubyonrails.org/classes/ActiveRecord/Persistence.html#method-i-update_attribute)
-  method. It doesn't run the model validations (unlike `update_attributes`) and
-  could easily corrupt the model state.
+  [`update_attribute`](http://api.rubyonrails.org/classes/ActiveRecord/Persistence.html#method-i-update_attribute) 
+  메소드 
+  실행결과를 주의하라. 모델 밸리데이션을 실행하지 (`update_attributes` 와 달리, 단복수 주의) 않아서 
+  부적합한 상태가 되기 쉽다.
 <sup>[[link](#beware-update-attribute)]</sup>
 
 * <a name="user-friendly-urls"></a>
-  Use user-friendly URLs. Show some descriptive attribute of the model in the URL
-  rather than its `id`.  There is more than one way to achieve this:
+  사람이 읽기 쉬운 URL을 사용하라. `id`외에 모델 속성을 URL에 넣어서 
+  모델을 보여준다. 보여주는 방법 몇가지는 다음과 같다: 
 <sup>[[link](#user-friendly-urls)]</sup>
 
-  * Override the `to_param` method of the model. This method is used by Rails
-    for constructing a URL to the object.  The default implementation returns
-    the `id` of the record as a String.  It could be overridden to include another
-    human-readable attribute.
+  * 모델의 `to_param`를 재정의한다. 레일스에서는 이 메소드를 객체의 URL을 
+    구성하는데 사용한다. 재정의하지 않으면 레코드의 
+    `id`를 문자열로 반환한다. 속성을 추가하여 사람이 읽기 
+    쉽게 메소드를 재정의할 수 있다. 
 
       ```Ruby
       class Person
@@ -457,12 +460,12 @@
       end
       ```
 
-  In order to convert this to a URL-friendly value, `parameterize` should be
-  called on the string. The `id` of the object needs to be at the beginning so
-  that it can be found by the `find` method of ActiveRecord.
+  URL에 알맞은 값으로 변환하려면, 문자열의 `parameterize` 메소드를 실행해야 한다. 
+  객체의 `id`를 맨 앞에 나타나도록 해야 액티브 레코드의 `find` 메소드로 
+  객체를 가져올 수 있다.
 
-  * Use the `friendly_id` gem. It allows creation of human-readable URLs by
-    using some descriptive attribute of the model instead of its `id`.
+  * `friendly_id` 젬을 사용하라. 모델의 `id`가 아닌 모델을 나타낼 수 있는 
+    속성 몇개를 사용하여 사람이 읽기 쉬운 URL을 만들 수 있다. 
 
       ```Ruby
       class Person
@@ -471,15 +474,15 @@
       end
       ```
 
-  Check the [gem documentation](https://github.com/norman/friendly_id) for more
-  information about its usage.
+  젬 사용법에 대한 정보는 [젬 사용설명서](https://github.com/norman/friendly_id)를 
+  참고한다.
 
 * <a name="find-each"></a>
-  Use `find_each` to iterate over a collection of AR objects. Looping through a
-  collection of records from the database (using the `all` method, for example)
-  is very inefficient since it will try to instantiate all the objects at once.
-  In that case, batch processing methods allow you to work with the records in
-  batches, thereby greatly reducing memory consumption.
+  `find_each` 메소드를 사용하여 액티브렉코드 객체를 담은 콜렉션을 For Loop 처럼 
+  객체 하나씩 가져와서 처리할 수 있다. 테이터베이스( `all` 메소드를 사용한 경우)에서 
+  레코드를 담은 콜렉션 안을 순서대로 도는 방법이 비효율적인 이유는 한번에 모든 객체를 생성하려고 하기 때문이다. 
+  그러한 경우, 일괄처리하는 메소드는 메모리를 적게 사용하여 
+  레코드를 처리할 수 있다.
 <sup>[[link](#find-each)]</sup>
 
 
