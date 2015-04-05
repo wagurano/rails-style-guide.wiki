@@ -856,16 +856,16 @@
 <sup>[[link](#dev-test-gems)]</sup>
 
 * <a name="only-good-gems"></a>
-  Use only established gems in your projects. If you're contemplating on
-  including some little-known gem you should do a careful review of its source
-  code first.
+  사람들이 많이 쓰는 젬만 프로젝트에 사용하라. 덜 알려진 젬을 프로젝트에 사용하려고 검토하고 
+  있다면 우선 젬의 소스코드부터 차분히 
+  살펴보는 편이 좋겠다.
 <sup>[[link](#only-good-gems)]</sup>
 
 * <a name="os-specific-gemfile-locks"></a>
-  OS-specific gems will by default result in a constantly changing
-  `Gemfile.lock` for projects with multiple developers using different operating
-  systems.  Add all OS X specific gems to a `darwin` group in the Gemfile, and
-  all Linux specific gems to a `linux` group:
+  운영체제에 따라 쓰거나 쓸 수 없는 젬은 프로젝트 안의 `Gemfile.lock` 안에서 계속해서 바뀌면서 
+  나타는데 개발자마다 다른 운영체제를 사용하기 때문이다. 
+  OS X 에서만 사용하는 젬은 Gemfile의 `darwin` 그룹에 넣고, 
+  리눅스에서만 사용하는 젬은 `linux` 그룹에 넣어라:
 <sup>[[link](#os-specific-gemfile-locks)]</sup>
 
   ```Ruby
@@ -880,8 +880,8 @@
   end
   ```
 
-  To require the appropriate gems in the right environment, add the
-  following to `config/application.rb`:
+  해당 환경에 적합한 젬을 규정하려면, 아래와 같이 
+  `config/application.rb` 파일에 추가하라:
 
   ```Ruby
   platform = RUBY_PLATFORM.match(/(linux|darwin)/)[0].to_sym
@@ -889,9 +889,9 @@
   ```
 
 * <a name="gemfile-lock"></a>
-  Do not remove the `Gemfile.lock` from version control. This is not some
-  randomly generated file - it makes sure that all of your team members get the
-  same gem versions when they do a `bundle install`.
+  `Gemfile.lock` 파일을 버전관리 시스템에서 제외하지 않아야 한다. 이 파일은 
+  임시로 생성하지 않는다 - 팀원 모두가 `bundle install` 실행할 때 
+  같은 젬 버전을 사용하도록 한다.
 <sup>[[link](#gemfile-lock)]</sup>
 
 ## 바꿔야할 젬
